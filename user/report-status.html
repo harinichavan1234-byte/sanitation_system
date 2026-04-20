@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Status | Sanitation Awareness System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Search Box */
+        .search-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .search-box h3 {
+            margin-bottom: 20px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-input-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-group input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+        }
+
+        .search-input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-search {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-search:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        /* Status Card */
+        .status-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.6s ease;
+            display: none;
+        }
+
+        .complaint-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .complaint-id {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .complaint-date {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #e0e0e0;
+        }
+
+        .timeline-step {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-icon {
+            width: 60px;
+            height: 60px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .timeline-step.completed .timeline-icon {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .timeline-step.active .timeline-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timeline-content {
+            flex: 1;
+            margin-left: 20px;
+            padding-top: 10px;
+        }
+
+        .timeline-content h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* Complaint Details */
+        .complaint-details {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            width: 120px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .detail-value {
+            flex: 1;
+            color: #333;
+        }
+
+        /* Remarks */
+        .remarks-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .remarks-section h4 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remark-item {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .remark-date {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 5px;
+        }
+
+        .remark-text {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Back Button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: #667eea;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .search-input-group { flex-direction: column; }
+            .timeline::before { left: 20px; }
+            .timeline-icon { width: 45px; height: 45px; }
+            .detail-row { flex-direction: column; }
+            .detail-label { margin-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1><i class="fas fa-chart-line"></i> Complaint Status</h1>
+        <p>Track your reported sanitation complaints in real-time</p>
+    </div>
+
+    <!-- Search Box -->
+    <div class="search-box">
+        <h3><i class="fas fa-search"></i> Find Your Complaint</h3>
+        <div class="search-input-group">
+            <input type="text" id="complaintId" placeholder="Enter Complaint ID (e.g., CMP1234567890)">
+            <button class="btn-search" onclick="searchComplaint()">
+                <i class="fas fa-search"></i> Track Complaint
+            </button>
+        </div>
+    </div>
+
+    <!-- Status Card -->
+    <div id="statusCard" class="status-card">
+        <div class="complaint-header">
+            <span class="complaint-id" id="complaintIdDisplay">#CMP123456</span>
+            <span class="complaint-date" id="complaintDate">Submitted: Jan 15, 2024</span>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+            <div class="timeline-step" id="stepSubmitted">
+                <div class="timeline-icon"><i class="fas fa-file-alt"></i></div>
+                <div class="timeline-content">
+                    <h4>Complaint Submitted</h4>
+                    <p id="submittedDate">Your complaint has been registered successfully</p>
+                </div>
+            </div>
+            <div class="timeline-step" id="stepInProgress">
+                <div class="timeline-icon"><i class="fas fa-tools"></i></div>
+                <div class="timeline-content">
+                    <h4>In Progress</h4>
+                    <p id="progressDate">Your complaint is being reviewed by our team</p>
+                </div>
+            </div>
+            <div class="timeline-step" id="stepResolved">
+                <div class="timeline-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="timeline-content">
+                    <h4>Resolved</h4>
+                    <p id="resolvedDate">Issue has been resolved successfully</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complaint Details -->
+        <div class="complaint-details">
+            <div class="detail-row">
+                <div class="detail-label"><i class="fas fa-tag"></i> Issue Type:</div>
+                <div class="detail-value" id="issueType">-</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label"><i class="fas fa-map-marker-alt"></i> Location:</div>
+                <div class="detail-value" id="location">-</div>
+            </div>
+            <div class="detail-row">
+                <div class="detail-label"><i class="fas fa-file-alt"></i> Description:</div>
+                <div class="detail-value" id="description">-</div>
+            </div>
+        </div>
+
+        <!-- Remarks -->
+        <div class="remarks-section" id="remarksSection">
+            <h4><i class="fas fa-comment-dots"></i> Updates & Remarks</h4>
+            <div id="remarksList"></div>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="dashboard.html" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<script>
+    // Sample complaints data (in production, fetch from localStorage)
+    let complaints = [];
+
+    // Load complaints from localStorage
+    function loadComplaints() {
+        const storedComplaints = localStorage.getItem('sanitationComplaints');
+        if (storedComplaints) {
+            complaints = JSON.parse(storedComplaints);
+        } else {
+            // Sample data for demo
+            complaints = [
+                {
+                    id: 'CMP1734567890123',
+                    userId: 'USR_DEMO',
+                    type: 'Waste Collection',
+                    location: 'Main Street, Downtown',
+                    description: 'Overflowing garbage bins need immediate attention',
+                    status: 'pending',
+                    date: new Date().toISOString(),
+                    remarks: []
+                }
+            ];
+            localStorage.setItem('sanitationComplaints', JSON.stringify(complaints));
+        }
+    }
+
+    // Search complaint by ID
+    function searchComplaint() {
+        const complaintId = document.getElementById('complaintId').value.trim();
+        
+        if (!complaintId) {
+            alert('Please enter a complaint ID');
+            return;
+        }
+        
+        const complaint = complaints.find(c => c.id === complaintId);
+        
+        if (complaint) {
+            displayComplaintStatus(complaint);
+        } else {
+            alert('Complaint not found. Please check your complaint ID and try again.');
+            document.getElementById('statusCard').style.display = 'none';
+        }
+    }
+
+    // Display complaint status
+    function displayComplaintStatus(complaint) {
+        document.getElementById('statusCard').style.display = 'block';
+        
+        // Set complaint details
+        document.getElementById('complaintIdDisplay').innerHTML = `#${complaint.id}`;
+        document.getElementById('complaintDate').innerHTML = `Submitted: ${formatDate(complaint.date)}`;
+        document.getElementById('issueType').innerHTML = complaint.type;
+        document.getElementById('location').innerHTML = complaint.location;
+        document.getElementById('description').innerHTML = complaint.description;
+        
+        // Update timeline based on status
+        const status = complaint.status;
+        const submittedDate = formatDate(complaint.date);
+        document.getElementById('submittedDate').innerHTML = `Submitted on ${submittedDate}`;
+        
+        // Reset all steps
+        document.getElementById('stepSubmitted').classList.remove('completed', 'active');
+        document.getElementById('stepInProgress').classList.remove('completed', 'active');
+        document.getElementById('stepResolved').classList.remove('completed', 'active');
+        
+        // Mark submitted as completed
+        document.getElementById('stepSubmitted').classList.add('completed');
+        
+        if (status === 'pending') {
+            document.getElementById('stepInProgress').classList.add('active');
+            document.getElementById('progressDate').innerHTML = 'Waiting for review...';
+        } else if (status === 'in-progress') {
+            document.getElementById('stepInProgress').classList.add('completed');
+            document.getElementById('progressDate').innerHTML = `In progress since ${formatDate(complaint.updatedAt || complaint.date)}`;
+            document.getElementById('stepResolved').classList.add('active');
+        } else if (status === 'resolved') {
+            document.getElementById('stepInProgress').classList.add('completed');
+            document.getElementById('stepResolved').classList.add('completed');
+            document.getElementById('resolvedDate').innerHTML = `Resolved on ${formatDate(complaint.updatedAt || complaint.date)}`;
+        }
+        
+        // Display remarks
+        const remarksList = document.getElementById('remarksList');
+        if (complaint.remarks && complaint.remarks.length > 0) {
+            remarksList.innerHTML = complaint.remarks.map(remark => `
+                <div class="remark-item">
+                    <div class="remark-date">${formatDate(remark.date)}</div>
+                    <div class="remark-text">${remark.message}</div>
+                </div>
+            `).join('');
+        } else {
+            remarksList.innerHTML = '<p style="color: #999; font-size: 14px;">No updates yet. Check back soon.</p>';
+        }
+        
+        // Scroll to status card
+        document.getElementById('statusCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Format date
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { 
+            year: 'numeric', 
+            month: 'short', 
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    // Check URL for complaint ID parameter
+    function checkUrlForId() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        if (id) {
+            document.getElementById('complaintId').value = id;
+            searchComplaint();
+        }
+    }
+
+    // Initialize
+    loadComplaints();
+    checkUrlForId();
+</script>
+</body>
+</html>

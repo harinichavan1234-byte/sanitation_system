@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Status - Sanitation System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .update-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .update-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .update-header i {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .update-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .update-form {
+            padding: 40px;
+        }
+
+        .report-info {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            width: 120px;
+            color: #555;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        .status-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .status-option {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .status-option:hover {
+            border-color: #764ba2;
+            background: #f8f9fa;
+        }
+
+        .status-option.selected {
+            border-color: #2ecc71;
+            background: #d4edda;
+        }
+
+        .status-option i {
+            font-size: 30px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .btn-update {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-back {
+            background: #6c757d;
+            margin-top: 10px;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="update-container">
+        <div class="update-header">
+            <i class="fas fa-sync-alt"></i>
+            <h1>Update Report Status</h1>
+            <p>Change the status of sanitation reports</p>
+        </div>
+        <div class="update-form">
+            <div id="alert" class="alert"></div>
+            
+            <div class="report-info" id="reportInfo">
+                <div class="info-row">
+                    <div class="info-label">Report ID:</div>
+                    <div class="info-value" id="reportId">-</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Location:</div>
+                    <div class="info-value" id="reportLocation">-</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Type:</div>
+                    <div class="info-value" id="reportType">-</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Current Status:</div>
+                    <div class="info-value" id="currentStatus">-</div>
+                </div>
+            </div>
+
+            <form id="updateStatusForm">
+                <div class="form-group">
+                    <label>Select New Status:</label>
+                    <div class="status-options">
+                        <div class="status-option" data-status="pending">
+                            <i class="fas fa-clock"></i>
+                            <span>Pending</span>
+                        </div>
+                        <div class="status-option" data-status="progress">
+                            <i class="fas fa-spinner"></i>
+                            <span>In Progress</span>
+                        </div>
+                        <div class="status-option" data-status="resolved">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Resolved</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedStatus" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Add Remarks/Notes:</label>
+                    <textarea id="remarks" rows="4" placeholder="Add any remarks or updates about this report..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-update">
+                    <i class="fas fa-save"></i> Update Status
+                </button>
+                <button type="button" class="btn-update btn-back" onclick="window.location.href='manage-report.html'">
+                    <i class="fas fa-arrow-left"></i> Back to Reports
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Get report ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const reportId = urlParams.get('id');
+
+        // Mock report data
+        const reports = {
+            1001: { location: "Main Street, Downtown", type: "Waste Collection", status: "progress" },
+            1002: { location: "Park Avenue, Sector 5", type: "Drainage", status: "pending" },
+            1003: { location: "Central Mall, 3rd Floor", type: "Public Toilet", status: "resolved" }
+        };
+
+        if (reportId && reports[reportId]) {
+            document.getElementById('reportId').textContent = `#${reportId}`;
+            document.getElementById('reportLocation').textContent = reports[reportId].location;
+            document.getElementById('reportType').textContent = reports[reportId].type;
+            document.getElementById('currentStatus').textContent = reports[reportId].status;
+        }
+
+        // Status selection
+        const statusOptions = document.querySelectorAll('.status-option');
+        statusOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                statusOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                document.getElementById('selectedStatus').value = this.dataset.status;
+            });
+        });
+
+        // Form submission
+        document.getElementById('updateStatusForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const selectedStatus = document.getElementById('selectedStatus').value;
+            const remarks = document.getElementById('remarks').value;
+            
+            if (!selectedStatus) {
+                alert('Please select a status');
+                return;
+            }
+
+            const alertDiv = document.getElementById('alert');
+            alertDiv.className = 'alert alert-success';
+            alertDiv.style.display = 'block';
+            alertDiv.innerHTML = `<i class="fas fa-check-circle"></i> Status updated successfully! ${remarks ? 'Remarks added.' : ''}`;
+            
+            // Update current status display
+            document.getElementById('currentStatus').textContent = selectedStatus;
+            
+            setTimeout(() => {
+                window.location.href = 'manage-report.html';
+            }, 2000);
+        });
+
+        // Check login
+        if (!localStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
